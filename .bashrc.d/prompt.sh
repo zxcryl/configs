@@ -32,6 +32,17 @@ ${PROMPT_COLOR:+\[\e[${PROMPT_COLOR}m\]}}\
 ${PROMPT_DIR_COLOR:+\[\e[${PROMPT_DIR_COLOR}m\]}\
 ${PROMPT_DIRECTORY@P}\
 \
+${PROMPT_GIT_BRANCH:+\
+${PROMPT_SEPARATOR:+\[\e[0m\]}\
+${PROMPT_SEPARATOR_COLOR:+\[\e[${PROMPT_SEPARATOR_COLOR}m\]}\
+${PROMPT_SEPARATOR@P}\
+${PROMPT_SEPARATOR_COLOR:+\[\e[0m\]}\
+\
+${PROMPT_GIT_BRANCH_COLOR:+\[\e[${PROMPT_GIT_BRANCH_COLOR}m\]}\
+(${PROMPT_GIT_BRANCH@P})\
+${PROMPT_GIT_BRANCH_COLOR:+\[\e[0m\]}\
+}\
+\
 \[\e[0m\]\
 ${PROMPT_END@P}\
 \$\
@@ -59,9 +70,10 @@ ${PROMPT_END:+\[\e[0m\]}\
         PROMPT_GIT_REPOS="${PROMPT_GIT_REPOS%.git}"
 
         PROMPT_GIT_BRANCH+="$(git branch --show-current)"
-        PROMPT_GIT_SUBDIR="${PWD#$gitdir}"
+        local linkpath=$(realpath .)
+        PROMPT_GIT_SUBDIR="${linkpath#$gitdir}"
 
-        local w= i= s= u=
+        local w= i= s= u= p=
 
         git ls-files --others --exclude-standard --directory --no-empty-directory --error-unmatch -- ':/*' >/dev/null 2>/dev/null && u="%"
         git rev-parse --verify --quiet refs/stash >/dev/null && s="$"
@@ -70,8 +82,24 @@ ${PROMPT_END:+\[\e[0m\]}\
 
         PROMPT_GIT_BRANCH+="${u}${s}${w}${i}"
 
+        local count=$(git rev-list --count --left-right origin...HEAD 2>/dev/null)
+        case $count in
+            "")
+                p=     ;;
+            "0	0")
+                p="="  ;;
+            "0	"*)
+                p=">${count#0	}"  ;;
+            *"	0")
+                p="${count%	0}<"  ;;
+            *)
+                p="${count%*	}<>${count#	*}" ;;
+        esac
+        PROMPT_GIT_BRANCH="${p}${PROMPT_GIT_BRANCH}"
 
-
+        if [[ $linkpath != $PWD ]]; then
+            return
+        fi
 
         PS1='\
 ${PROMPT_HIGHLIGHT:+\[\e[${PROMPT_HIGHLIGHT}m\]}\
@@ -92,6 +120,7 @@ ${PROMPT_SEPARATOR_COLOR:+\[\e[0m\]}\
 ${PROMPT_GIT_BRANCH_COLOR:+\[\e[${PROMPT_GIT_BRANCH_COLOR}m\]}\
 (${PROMPT_GIT_BRANCH@P})\
 ${PROMPT_GIT_BRANCH_COLOR:+\[\e[0m\]}\
+\
 \
 \[\e[0m\]\
 ${PROMPT_END@P}\
