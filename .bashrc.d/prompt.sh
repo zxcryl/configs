@@ -97,7 +97,7 @@ ${PROMPT_END:+\[\e[0m\]}\
         esac
         PROMPT_GIT_BRANCH="${p}${PROMPT_GIT_BRANCH}"
 
-        if [[ $linkpath != $PWD ]]; then
+        if [[ $PWD != *"/git/"* ]]; then
             return
         fi
 
