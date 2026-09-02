@@ -68,6 +68,9 @@ ${PROMPT_END:+\[\e[0m\]}\
         PROMPT_GIT_REPOS="$(git config --get remote.origin.url)"
         PROMPT_GIT_REPOS="${PROMPT_GIT_REPOS##*/}"
         PROMPT_GIT_REPOS="${PROMPT_GIT_REPOS%.git}"
+        if [[ -z $PROMPT_GIT_REPOS ]]; then
+            PROMPT_GIT_REPOS=$(basename $(git rev-parse --show-toplevel))
+        fi
 
         PROMPT_GIT_BRANCH+="$(git branch --show-current)"
         local linkpath=$(realpath .)
