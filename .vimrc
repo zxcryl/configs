@@ -26,6 +26,8 @@ xnoremap <expr> k mode() ==# 'V' ? 'k' : 'gk'
 
 cnoremap w!! execute 'silent! write !sudo tee % >/dev/null' <bar> edit!
 
+nnoremap <F4> :noh<CR>
+
 set showtabline=2
 
 set tabstop=4
