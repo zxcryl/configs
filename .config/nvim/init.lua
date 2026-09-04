@@ -39,3 +39,7 @@ end
 vim.api.nvim_create_autocmd('TermOpen', {
     callback = set_term_colors,
 })
+
+vim.o.winborder = 'rounded'
+vim.api.nvim_set_hl(0, 'NormalFloat', { bg = '#141218', ctermbg = 'Black' })
+vim.api.nvim_set_hl(0, 'FloatBorder', { bg = '#141218', ctermbg = 'Black' })
