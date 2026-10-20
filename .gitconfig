@@ -12,3 +12,5 @@
 
 [includeIf "gitdir:~/git/uni/"]
   path = .gitconfig-uni
+[alias]
+	pullall = "!f(){ git pull \"$@\" && git submodule update --init --recursive; }; f"
