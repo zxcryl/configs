@@ -62,7 +62,7 @@ ${PROMPT_END:+\[\e[0m\]}\
     # If in git repository
     local gitdir="$(git rev-parse --show-toplevel 2>/dev/null)"
     if [[ -n $gitdir ]]; then
-        PROMPT_GIT_USER="$(git config get user.email)"
+        PROMPT_GIT_USER="$(git config --get user.email)"
         PROMPT_GIT_USER="${PROMPT_GIT_USER%%@*}"
 
         PROMPT_GIT_REPOS="$(git config --get remote.origin.url)"
@@ -85,7 +85,7 @@ ${PROMPT_END:+\[\e[0m\]}\
         PROMPT_GIT_BRANCH+="${u}${s}${w}${i}"
 
         # Extra char for relation to remote
-        local count=$(git rev-list --count --left-right origin...HEAD 2>/dev/null)
+        local count=$(git rev-list --count --left-right origin"${PROMPT_GIT_BRANCH:+"/$PROMPT_GIT_BRANCH"}"...HEAD 2>/dev/null)
         case $count in
             "")
                 p=     ;;
@@ -133,6 +133,8 @@ ${PROMPT_END:+\[\e[0m\]}\
 
 }
 
+PROMPT_SEPARATOR=':'
+PROMPT_COLOR='1;32'
 PROMPT_DIR_COLOR='34'
 PROMPT_GIT_BRANCH_COLOR='31'
 PROMPT_COMMAND=prompt-command
