@@ -1,4 +1,4 @@
-set number   
+set number
 set scrolloff=3
 
 nnoremap <silent> <A-Up> :m-2<cr>
