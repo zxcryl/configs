@@ -1,4 +1,4 @@
-set number
+set number   
 set scrolloff=3
 
 nnoremap <silent> <A-Up> :m-2<cr>
@@ -35,3 +35,6 @@ set shiftwidth=4
 set expandtab
 
 set mouse=
+
+highlight RedundantWhitespace ctermbg=DarkRed guibg=DarkRed
+match RedundantWhitespace /\s\+$\| \+\ze\t/
