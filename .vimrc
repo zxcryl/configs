@@ -37,4 +37,13 @@ set expandtab
 set mouse=
 
 highlight RedundantWhitespace ctermbg=DarkRed guibg=DarkRed
-match RedundantWhitespace /\s\+$\| \+\ze\t/
+" match RedundantWhitespace /\s\+$\| \+\ze\t/
+  
+augroup RedundantWhitespace
+    au!
+    autocmd BufEnter <buffer> match RedundantWhitespace /\s\+$\| \+\ze\t/
+    autocmd InsertEnter <buffer> match RedundantWhitespace /\s\+\%#\@<!$/
+    autocmd InsertLeave <buffer> match RedundantWhitespace /\s\+$/
+    autocmd BufLeave <buffer> call clearmatches()
+    autocmd TermOpen,TermEnter <buffer> match none
+augroup END

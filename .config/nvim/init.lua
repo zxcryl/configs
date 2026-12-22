@@ -43,6 +43,6 @@ vim.o.winborder = 'rounded'
 vim.api.nvim_set_hl(0, 'NormalFloat', { bg = '#141218', ctermbg = 'Black' })
 vim.api.nvim_set_hl(0, 'FloatBorder', { bg = '#141218', ctermbg = 'Black' })
 
-vim.api.nvim_set_hl(0, 'TabLine', { bg = 'Grey', fg = 'Black' })
-vim.api.nvim_set_hl(0, 'TabLineSel', { bg = 'DarkGrey', fg = 'Black', bold = true })
-vim.api.nvim_set_hl(0, 'TabLineFill', { bg = '#222225' })
+vim.api.nvim_set_hl(0, 'TabLine', { bg = '#444444', fg = 'LightGrey' })
+vim.api.nvim_set_hl(0, 'TabLineSel', { bg = '#222225', fg = 'White', bold = true })
+vim.api.nvim_set_hl(0, 'TabLineFill', { bg = '#333333' })
